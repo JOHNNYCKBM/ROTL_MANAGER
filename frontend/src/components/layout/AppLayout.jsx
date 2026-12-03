@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Activity, Bell, BriefcaseBusiness, Building2, ChartNoAxesCombined, ChevronDown,
-  CircleHelp, ClipboardList, House, LogOut, Menu, Moon, Package, ShoppingBag,
+  Activity, Bell, Building2, ChartNoAxesCombined, ChevronDown, CircleHelp,
+  ClipboardList, House, LogOut, Menu, Moon, Package, ShoppingBag,
   PanelLeftClose, Settings, ShieldCheck, ShoppingCart, Sun, Users, Warehouse, WalletCards,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
@@ -11,13 +11,13 @@ const NAVIGATION = [
   { label: 'Tableau de bord', icon: House, path: '/dashboard', permissions: ['dashboard.read'], roles: ['SUPER_ADMIN', 'ADMIN'] },
   { label: 'Gestion des utilisateurs', icon: Users, path: '/users', permissions: ['users.read', 'account_requests.read'], roles: ['SUPER_ADMIN', 'ADMIN'] },
   { label: 'Produits', icon: ShoppingBag, path: '/products', permissions: ['products.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
-  { label: 'Catégories', icon: BriefcaseBusiness, path: '/categories', permissions: ['categories.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER'] },
+  { label: 'Catégories', icon: Building2, path: '/categories', permissions: ['categories.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER'] },
   { label: 'Gestion des stocks', icon: Warehouse, path: '/inventory', permissions: ['stock.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Ventes', icon: ShoppingCart, path: '/sales', permissions: ['sales.read.all', 'sales.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Gestion des caisses', icon: WalletCards, path: '/cash', permissions: ['cash_session.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'SELLER'] },
   { label: 'Rapports et statistiques', icon: ChartNoAxesCombined, path: '/reports', permissions: ['reports.read.company', 'reports.read.store', 'reports.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: "Journal des activités", icon: ClipboardList, path: '/audit', permissions: ['audit.read'], roles: ['SUPER_ADMIN', 'ADMIN'] },
-  { label: 'Paramètres', icon: Settings, path: '/settings', permissions: ['system.settings.manage'], roles: ['SUPER_ADMIN'] },
+  { label: 'Paramètres', icon: Settings, path: '/settings', permissions: ['system.settings.manage'], roles: ['SUPER_ADMIN', 'ADMIN'] },
 ];
 
 function getRole(user) {
@@ -89,7 +89,7 @@ function Sidebar({ user, collapsed, onToggle, onLogout, activePath }) {
 
 function Topbar({ theme, onTheme, onMenu, user, title, activePath, onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
-  const PageIcon = activePath === '/dashboard' ? House : activePath === '/categories' ? BriefcaseBusiness : Users;
+  const PageIcon = activePath === '/dashboard' ? House : activePath === '/categories' ? Building2 : Users;
   const profileName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.fullName || user?.email || 'Utilisateur';
   const profileImage = user?.avatarUrl ?? user?.profileImageUrl ?? user?.photoUrl ?? user?.picture ?? '';
   const company = user?.company?.name ?? user?.companyName ?? user?.company?.legalName ?? 'ROTL SARL';
