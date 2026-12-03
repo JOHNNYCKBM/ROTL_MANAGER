@@ -177,14 +177,9 @@ export default function CategoriesPage() {
   if(!token&&!preview)return <Navigate to="/login" replace/>;
   return <AppLayout user={user??{}} theme={theme} onTheme={()=>setTheme(v=>v==='dark'?'light':'dark')} onLogout={logout} activePath="/categories" title="Catégories">
     <main className="categories-content">
-      <header className="cat-page-heading"><div><span className="cat-kicker">CATALOGUE PRODUITS</span><h1>Gestion des catégories</h1><p>Gérez les catégories de vos produits avec des codes automatiques.</p></div><button className="cat-btn primary add-category-btn" onClick={openCreate}><Plus size={18}/>Ajouter une catégorie</button></header>
+      <header className="cat-page-heading"><div className="cat-heading-identity"><span className="cat-heading-icon"><Box size={35}/></span><span className="cat-heading-divider"/><span className="cat-heading-copy"><h1>Gestion des Catégories</h1><p>Gérez les catégories de vos produits avec codes automatiques</p></span></div><button className="cat-btn primary add-category-btn" onClick={openCreate}><Plus size={18}/>Ajouter une catégorie</button></header>
       {error&&<div className="cat-alert error"><AlertTriangle size={17}/><span>{error}</span><button onClick={()=>setError('')}><X size={15}/></button></div>}
       {notice&&<div className="cat-alert success"><Check size={17}/><span>{notice}</span><button onClick={()=>setNotice('')}><X size={15}/></button></div>}
-      <section className="cat-stats">
-        <article className="cat-stat-card"><span className="cat-stat-icon red"><Layers3 size={21}/></span><div><small>Nombre total de catégories</small><strong>{stats.total}</strong></div></article>
-        <article className="cat-stat-card"><span className="cat-stat-icon green"><PackageCheck size={21}/></span><div><small>Catégories actives</small><strong>{stats.active}</strong></div></article>
-        <article className="cat-stat-card"><span className="cat-stat-icon gray"><Power size={21}/></span><div><small>Catégories suspendues</small><strong>{stats.suspended}</strong></div></article>
-      </section>
       <section className="cat-table-panel">
         <div className="cat-toolbar">
           <label className="cat-search"><Search size={18}/><input value={query} onChange={e=>{setQuery(e.target.value);setPage(1);}} placeholder="Rechercher une catégorie…"/></label>
