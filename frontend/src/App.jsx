@@ -4,6 +4,7 @@ import Register from './pages/Register';
 import RegistrationSuccess from './pages/RegistrationSuccess';
 import Dashboard from './pages/Dashboard';
 import Users from './pages/Users';
+import Categories from './pages/Categories';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Route path="/registration-success" element={<RegistrationSuccess />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/users" element={<Users />} />
+      <Route path="/categories" element={<Categories />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
