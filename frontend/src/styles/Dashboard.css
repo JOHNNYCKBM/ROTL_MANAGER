@@ -83,7 +83,7 @@
 
 
 /* Shared shell alignment with the ROTL reference layout */
-.rotl-sidebar{width:246px;flex-basis:246px;padding:0 10px 15px}
+.rotl-sidebar{width:246px;flex-basis:246px;padding:0 10px 15px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--dash-border) transparent}
 .sidebar-brand{height:70px;min-height:70px;justify-content:center;padding:0;border-bottom:1px solid var(--dash-border)}
 .rotl-logo{justify-content:center}
 .logo-mark{display:none}
@@ -101,11 +101,11 @@
 .sidebar-company-name{font-size:11px;color:var(--dash-muted);margin-top:1px}
 .company-switch{display:none}
 .sidebar-divider{margin:7px 0 9px}
-.sidebar-nav{gap:3px}
+.sidebar-nav{gap:3px;flex:0 0 auto}
 .nav-link,.logout-link{font-size:13px;padding:11px 9px;gap:12px;border-radius:9px}
 .nav-link.active{background:var(--rotl-red);color:#fff;box-shadow:0 4px 12px rgba(229,29,42,.2)}
 .nav-link.active:before{display:none}
-.sidebar-bottom{gap:4px}
+.sidebar-bottom{gap:4px;flex:0 0 auto}
 .version-pill{border:0;padding:7px 9px;margin-top:4px}
 .logout-link{margin-top:6px;border:1px solid var(--rotl-red);color:var(--rotl-red);border-radius:10px;justify-content:center;padding:12px 8px}
 .logout-link:hover{background:var(--rotl-red);color:#fff}
