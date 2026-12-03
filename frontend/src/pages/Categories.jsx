@@ -105,7 +105,7 @@ export default function CategoriesPage() {
     if(initial) setLoading(true);
     setError('');
     try {
-      const [profile,data]=await Promise.all([authService.getCurrentUser(token),categoriesService.list()]);
+      const [profile,data]=await Promise.all([authService.getCurrentUser(token),categoriesService.list(token)]);
       setUser(unwrap(profile)?.user ?? unwrap(profile));
       setCategories(listOf(data));
     } catch(e) { setError(e?.status===401?'Session expirée. Reconnectez-vous.':e?.status===403?'Vous ne disposez pas des droits nécessaires.':e?.message || 'Impossible de charger les catégories.'); }
@@ -144,7 +144,7 @@ export default function CategoriesPage() {
         }
       } else {
         const payload={name:form.name.trim(),prefix,description:form.description.trim()||null,status:form.status};
-        const response=modal.type==='create'?await categoriesService.create(payload):await categoriesService.update(selected.id,payload);
+        const response=modal.type==='create'?await categoriesService.create(token,payload):await categoriesService.update(token,selected.id,payload);
         const result=unwrap(response);
         setNotice(modal.type==='create'?`Catégorie créée : ${result.code ?? 'code attribué par le Backend'}`:'Catégorie modifiée avec succès.');
         await refresh();
@@ -163,9 +163,9 @@ export default function CategoriesPage() {
         else setCategories(rows=>rows.map(c=>c.id===selected.id?{...c,status:modal.action==='suspend'?'SUSPENDED':'ACTIVE'}:c));
         setNotice(modal.action==='delete'?'Catégorie retirée de l’aperçu.':'Statut modifié dans l’aperçu.');
       }else{
-        if(modal.action==='delete')await categoriesService.remove(selected.id);
-        if(modal.action==='suspend')await categoriesService.suspend(selected.id);
-        if(modal.action==='activate')await categoriesService.activate(selected.id);
+        if(modal.action==='delete')await categoriesService.remove(token,selected.id);
+        if(modal.action==='suspend')await categoriesService.suspend(token,selected.id);
+        if(modal.action==='activate')await categoriesService.activate(token,selected.id);
         setNotice('Opération effectuée avec succès.');await refresh();
       }
       setModal(null);
