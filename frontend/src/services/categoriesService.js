@@ -4,23 +4,27 @@ import { apiRequest } from './api';
 // Les appels ne sont utilisés qu'en mode connecté ; le mode aperçu est local.
 const ROOT = '/api/v1/categories';
 
+function request(path, token, options = {}) {
+  return apiRequest(path, { ...options, headers: { Authorization: `Bearer ${token}`, ...options.headers } });
+}
+
 export const categoriesService = {
-  list() { return apiRequest(ROOT); },
-  statistics() { return apiRequest(`${ROOT}/statistics`); },
-  get(id) { return apiRequest(`${ROOT}/${encodeURIComponent(id)}`); },
-  create(payload) {
-    return apiRequest(ROOT, { method: 'POST', body: JSON.stringify(payload) });
+  list(token) { return request(ROOT, token); },
+  statistics(token) { return request(`${ROOT}/statistics`, token); },
+  get(token, id) { return request(`${ROOT}/${encodeURIComponent(id)}`, token); },
+  create(token, payload) {
+    return request(ROOT, token, { method: 'POST', body: JSON.stringify(payload) });
   },
-  update(id, payload) {
-    return apiRequest(`${ROOT}/${encodeURIComponent(id)}`, { method: 'PUT', body: JSON.stringify(payload) });
+  update(token, id, payload) {
+    return request(`${ROOT}/${encodeURIComponent(id)}`, token, { method: 'PUT', body: JSON.stringify(payload) });
   },
-  activate(id) {
-    return apiRequest(`${ROOT}/${encodeURIComponent(id)}/activate`, { method: 'PATCH' });
+  activate(token, id) {
+    return request(`${ROOT}/${encodeURIComponent(id)}/activate`, token, { method: 'PATCH', body: JSON.stringify({}) });
   },
-  suspend(id) {
-    return apiRequest(`${ROOT}/${encodeURIComponent(id)}/suspend`, { method: 'PATCH' });
+  suspend(token, id) {
+    return request(`${ROOT}/${encodeURIComponent(id)}/suspend`, token, { method: 'PATCH', body: JSON.stringify({}) });
   },
-  remove(id) {
-    return apiRequest(`${ROOT}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  remove(token, id) {
+    return request(`${ROOT}/${encodeURIComponent(id)}`, token, { method: 'DELETE' });
   },
 };
