@@ -42,6 +42,7 @@ function getInitials(user) {
 
 function Sidebar({ user, collapsed, onToggle, onLogout, activePath }) {
   const company = user?.company?.name ?? user?.companyName ?? user?.company?.legalName ?? 'ROTL SARL';
+  const avatarUrl = user?.avatarUrl ?? user?.profileImageUrl ?? user?.photoUrl ?? user?.picture ?? '';
   const name = [user?.firstName ?? user?.first_name, user?.lastName ?? user?.last_name]
     .filter(Boolean).join(' ') || user?.fullName || user?.email || 'Utilisateur';
   const role = (getRole(user).replaceAll('_', ' ') || 'Utilisateur')
@@ -88,7 +89,7 @@ function Sidebar({ user, collapsed, onToggle, onLogout, activePath }) {
 
 function Topbar({ theme, onTheme, onMenu, user, title, activePath, onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
-  const PageIcon = activePath === '/dashboard' ? LayoutDashboard : Users;
+  const PageIcon = activePath === '/dashboard' ? LayoutDashboard : activePath === '/categories' ? Box : Users;
   const profileName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.fullName || user?.email || 'Utilisateur';
   const profileImage = user?.avatarUrl ?? user?.profileImageUrl ?? user?.photoUrl ?? user?.picture ?? '';
   const company = user?.company?.name ?? user?.companyName ?? user?.company?.legalName ?? 'ROTL SARL';
