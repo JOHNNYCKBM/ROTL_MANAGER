@@ -14,10 +14,11 @@ export async function apiRequest(endpoint, options = {}) {
     throw new ApiError("Le serveur n'est pas encore configuré. Ajoutez VITE_API_BASE_URL au fichier .env.", 0);
   }
 
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      ...(!isFormData && options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
   });
