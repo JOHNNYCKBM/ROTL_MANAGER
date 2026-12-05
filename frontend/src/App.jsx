@@ -5,6 +5,8 @@ import RegistrationSuccess from './pages/RegistrationSuccess';
 import Dashboard from './pages/Dashboard';
 import Users from './pages/Users';
 import Categories from './pages/Categories';
+import Products from './pages/Products';
+import ProductBarcode from './pages/ProductBarcode';
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/users" element={<Users />} />
       <Route path="/categories" element={<Categories />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/products/:id/barcode" element={<ProductBarcode />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
