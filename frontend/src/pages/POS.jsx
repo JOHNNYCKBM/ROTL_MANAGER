@@ -8,7 +8,7 @@ import '../styles/POS.css';
 
 const PREVIEW = import.meta.env.VITE_ENABLE_DASHBOARD_PREVIEW === 'true';
 const THEME_KEY = 'rotl_dashboard_theme';
-const DEMO_USER = { firstName: 'Jean', lastName: 'Dupont', role: 'SELLER', companyName: 'ROTL SARL' };
+const DEMO_USER = { firstName: 'Jean', lastName: 'Dupont', role: 'ADMIN', companyName: 'ROTL SARL', notificationsCount: 3 };
 const DEMO_PRODUCTS = [
  {id:'demo-1',name:'Riz parfumé 25 kg',reference:'ALI-001',categoryName:'Alimentation',salePrice:28000,stock:35,unit:'Sac'},
  {id:'demo-2',name:'Huile végétale 1 L',reference:'ALI-002',categoryName:'Alimentation',salePrice:5500,stock:48,unit:'Bouteille'},
