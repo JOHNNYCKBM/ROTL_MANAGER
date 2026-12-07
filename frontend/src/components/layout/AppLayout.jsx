@@ -13,7 +13,7 @@ const NAVIGATION = [
   { label: 'Produits', icon: ShoppingBag, path: '/products', permissions: ['products.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Catégories', icon: Building2, path: '/categories', permissions: ['categories.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER'] },
   { label: 'Gestion des stocks', icon: Warehouse, path: '/inventory', permissions: ['stock.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
-  { label: 'Ventes', icon: ShoppingCart, path: '/sales', permissions: ['sales.read.all', 'sales.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
+  { label: 'Ventes', icon: ShoppingCart, path: '/pos', permissions: ['sales.create', 'sales.read.own', 'sales.read.all'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Gestion des caisses', icon: WalletCards, path: '/cash', permissions: ['cash_session.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'SELLER'] },
   { label: 'Rapports et statistiques', icon: ChartNoAxesCombined, path: '/reports', permissions: ['reports.read.company', 'reports.read.store', 'reports.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: "Journal des activités", icon: ClipboardList, path: '/audit', permissions: ['audit.read'], roles: ['SUPER_ADMIN', 'ADMIN'] },
@@ -89,7 +89,7 @@ function Sidebar({ user, collapsed, onToggle, onLogout, activePath }) {
 
 function Topbar({ theme, onTheme, onMenu, user, title, activePath, onLogout }) {
   const [profileOpen, setProfileOpen] = useState(false);
-  const PageIcon = activePath === '/dashboard' ? House : activePath === '/categories' ? Building2 : activePath === '/products' ? ShoppingBag : Users;
+  const PageIcon = activePath === '/dashboard' ? House : activePath === '/categories' ? Building2 : activePath === '/products' ? ShoppingBag : activePath === '/pos' ? ShoppingCart : Users;
   const profileName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.fullName || user?.email || 'Utilisateur';
   const profileImage = user?.avatarUrl ?? user?.profileImageUrl ?? user?.photoUrl ?? user?.picture ?? '';
   const company = user?.company?.name ?? user?.companyName ?? user?.company?.legalName ?? 'ROTL SARL';
