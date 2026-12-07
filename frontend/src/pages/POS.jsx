@@ -27,7 +27,8 @@ const pid = p => p?.id ?? p?.productId;
 const pname = p => p?.name ?? p?.productName ?? 'Produit';
 const pref = p => p?.reference ?? p?.code ?? '—';
 const price = p => Number(p?.salePrice ?? p?.sellingPrice ?? p?.price ?? 0);
-const stock = p => Number(p?.stock ?? p?.quantity ?? p?.availableQuantity ?? 0);\nconst imageOf = p => p?.imageUrl ?? p?.photoUrl ?? p?.image?.url ?? '';
+const stock = p => Number(p?.stock ?? p?.quantity ?? p?.availableQuantity ?? 0);
+const imageOf = p => p?.imageUrl ?? p?.photoUrl ?? p?.image?.url ?? '';
 
 export default function POS(){
  const navigate=useNavigate(),token=localStorage.getItem('rotl_access_token')||sessionStorage.getItem('rotl_access_token'),preview=PREVIEW&&!token;
