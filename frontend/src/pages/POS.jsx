@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { AlertCircle, Barcode, Banknote, Building2, Check, CreditCard, History, Minus, Package, Plus, Printer, RefreshCw, Search, ShoppingCart, Trash2, UserRound, Wallet, X } from 'lucide-react';
+import { AlertCircle, Barcode, Banknote, Building2, Check, CreditCard, History, ImagePlus, Minus, Package, Plus, Printer, RefreshCw, Search, ShoppingCart, Trash2, UserRound, Wallet, X } from 'lucide-react';
 import AppLayout from '../components/layout/AppLayout';
 import { authService } from '../services/authService';
 import { posService } from '../services/posService';
@@ -27,7 +27,7 @@ const pid = p => p?.id ?? p?.productId;
 const pname = p => p?.name ?? p?.productName ?? 'Produit';
 const pref = p => p?.reference ?? p?.code ?? '—';
 const price = p => Number(p?.salePrice ?? p?.sellingPrice ?? p?.price ?? 0);
-const stock = p => Number(p?.stock ?? p?.quantity ?? p?.availableQuantity ?? 0);
+const stock = p => Number(p?.stock ?? p?.quantity ?? p?.availableQuantity ?? 0);\nconst imageOf = p => p?.imageUrl ?? p?.photoUrl ?? p?.image?.url ?? '';
 
 export default function POS(){
  const navigate=useNavigate(),token=localStorage.getItem('rotl_access_token')||sessionStorage.getItem('rotl_access_token'),preview=PREVIEW&&!token;
@@ -66,7 +66,7 @@ export default function POS(){
   <div className="pos-workspace">
    <section className="pos-catalog"><div className="pos-section-head"><div><h2>Catalogue des produits</h2><p>{filtered.length} produit(s) disponible(s)</p></div></div>
 
-    {loading?<div className="pos-empty">Chargement du catalogue…</div>:filtered.length===0?<div className="pos-empty"><Package size={32}/>Aucun produit disponible.</div>:<div className="pos-products-grid">{filtered.map(p=><button className="pos-product-card" key={pid(p)} onClick={()=>add(p)} disabled={!cashOpen||stock(p)<=0}><span className="pos-product-image">{p.imageUrl||p.image?.url?<img src={p.imageUrl??p.image.url} alt=""/>:<Package size={27}/>}</span><b>{pname(p)}</b><small>{pref(p)} · Stock {stock(p)}</small><strong>{money(price(p))} {currency}</strong><span className="pos-add"><Plus size={14}/> Ajouter</span></button>)}</div>}
+    {loading?<div className="pos-empty">Chargement du catalogue…</div>:filtered.length===0?<div className="pos-empty"><Package size={32}/>Aucun produit disponible.</div>:<div className="pos-products-grid">{filtered.map(p=><button className="pos-product-card" key={pid(p)} onClick={()=>add(p)} disabled={!cashOpen||stock(p)<=0}><span className="pos-product-image">{imageOf(p)?<img src={imageOf(p)} alt={pname(p)}/>:<span className="pos-no-image"><ImagePlus size={25}/><small>Photo à ajouter</small></span>}</span><b>{pname(p)}</b><small>{pref(p)} · Stock {stock(p)}</small><strong>{money(price(p))} {currency}</strong><span className="pos-add"><Plus size={14}/> Ajouter</span></button>)}</div>}
    </section>
    <aside className="pos-cart-panel"><div className="pos-section-head"><div><h2>Panier de vente</h2><p>{cart.reduce((s,x)=>s+x.quantity,0)} article(s)</p></div><button className="pos-text-btn" onClick={()=>setCart([])} disabled={!cart.length}>Vider</button></div>
     {!cart.length?<div className="pos-empty cart-empty"><ShoppingCart size={35}/><b>Votre panier est vide</b><span>Sélectionnez des produits pour commencer.</span></div>:<div className="pos-cart-lines">{cart.map(line=><article className="pos-cart-line" key={pid(line.product)}><div className="pos-line-info"><b>{pname(line.product)}</b><small>{money(price(line.product))} {currency} / unité</small></div><div className="pos-qty"><button onClick={()=>setQty(pid(line.product),line.quantity-1)}><Minus size={13}/></button><input aria-label="Quantité" type="number" min="1" max={stock(line.product)} value={line.quantity} onChange={e=>setQty(pid(line.product),e.target.value)}/><button onClick={()=>setQty(pid(line.product),line.quantity+1)}><Plus size={13}/></button></div><strong>{money(price(line.product)*line.quantity)}</strong><button className="pos-remove" onClick={()=>setCart(old=>old.filter(x=>pid(x.product)!==pid(line.product)))}><Trash2 size={15}/></button></article>)}</div>}
