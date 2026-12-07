@@ -13,6 +13,7 @@ const NAVIGATION = [
   { label: 'Produits', icon: ShoppingBag, path: '/products', permissions: ['products.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Catégories', icon: Building2, path: '/categories', permissions: ['categories.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER'] },
   { label: 'Gestion des stocks', icon: Warehouse, path: '/inventory', permissions: ['stock.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
+  { label: 'Vente POS', icon: ShoppingCart, path: '/pos', permissions: ['sales.create', 'sales.read.own', 'sales.read.all'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Ventes', icon: ShoppingCart, path: '/sales', permissions: ['sales.read.all', 'sales.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
   { label: 'Gestion des caisses', icon: WalletCards, path: '/cash', permissions: ['cash_session.read'], roles: ['SUPER_ADMIN', 'ADMIN', 'SELLER'] },
   { label: 'Rapports et statistiques', icon: ChartNoAxesCombined, path: '/reports', permissions: ['reports.read.company', 'reports.read.store', 'reports.read.own'], roles: ['SUPER_ADMIN', 'ADMIN', 'MANAGER', 'SELLER'] },
