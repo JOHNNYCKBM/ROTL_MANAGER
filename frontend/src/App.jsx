@@ -7,6 +7,8 @@ import Users from './pages/Users';
 import Categories from './pages/Categories';
 import Products from './pages/Products';
 import ProductBarcode from './pages/ProductBarcode';
+import POS from './pages/POS';
+import SalesHistory from './pages/SalesHistory';
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
       <Route path="/categories" element={<Categories />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:id/barcode" element={<ProductBarcode />} />
+      <Route path="/pos" element={<POS />} />
+      <Route path="/pos/sales" element={<SalesHistory />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
