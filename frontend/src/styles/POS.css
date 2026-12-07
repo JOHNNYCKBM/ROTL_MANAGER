@@ -33,3 +33,8 @@
 @media(max-width:900px){.pos-workspace{grid-template-columns:1fr}.pos-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pos-cart-lines{max-height:280px}}
 @media(max-width:650px){.pos-page{padding:10px}.pos-toolbar{grid-template-columns:1fr 1fr}.pos-toolbar .pos-search:first-child,.pos-toolbar .pos-barcode{grid-column:span 2}.pos-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-methods{flex-wrap:wrap}.pos-methods button{min-width:42%}.pos-cart-line{grid-template-columns:minmax(0,1fr) auto}.pos-cart-line>strong{grid-column:1}.pos-remove{grid-column:2;grid-row:1}}
 @media print{.pos-overlay{display:grid!important}.pos-dialog:not(.pos-receipt){display:none!important}.pos-receipt{width:80mm!important;background:#fff!important;color:#111!important;border:0!important}.pos-receipt h2,.pos-receipt p{color:#111!important}.dashboard-shell{display:block!important}}
+
+/* Visuel explicite lorsqu'un produit n'a pas encore de photo. */
+.pos-no-image{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#f06a76;background:linear-gradient(145deg,rgba(35,45,62,.9),rgba(14,19,29,.96))}
+.pos-no-image small{font-size:9px;color:#c4ccd8}
+.pos-product-image img{width:100%;height:100%;object-fit:contain;border-radius:7px}
