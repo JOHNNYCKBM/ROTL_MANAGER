@@ -9,6 +9,7 @@ import Products from './pages/Products';
 import ProductBarcode from './pages/ProductBarcode';
 import POS from './pages/POS';
 import SalesHistory from './pages/SalesHistory';
+import Stock from './pages/Stock';
 
 function App() {
   return (
@@ -24,6 +25,8 @@ function App() {
       <Route path="/products/:id/barcode" element={<ProductBarcode />} />
       <Route path="/pos" element={<POS />} />
       <Route path="/pos/sales" element={<SalesHistory />} />
+      <Route path="/inventory" element={<Stock />} />
+      <Route path="/stock" element={<Stock />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
