@@ -62,6 +62,25 @@ const ACTIONS = [
 ];
 const EMPTY_FORM = { storeId: '', destinationStoreId: '', productId: '', quantity: '', physicalQuantity: '', unitCost: '', supplier: '', reference: '', reason: 'OTHER', date: new Date().toISOString().slice(0, 10), comment: '' };
 
+const ACTION_PERMISSIONS = {
+  entry: ['stock.entry.create', 'stock.write', 'stock.manage'],
+  exit: ['stock.exit.create', 'stock.write', 'stock.manage'],
+  transfer: ['stock.transfer.create', 'stock.manage'],
+  adjustment: ['stock.adjustment.create', 'stock.manage'],
+  inventory: ['stock.inventory.create', 'inventory.manage', 'stock.manage'],
+  import: ['stock.import', 'stock.manage'],
+  export: ['stock.export', 'stock.read', 'stock.manage'],
+};
+function canOperateStock(user, action) {
+  const rawRole = user?.role?.name ?? user?.role ?? user?.roles?.[0]?.name ?? user?.roles?.[0] ?? '';
+  const role = String(rawRole).toUpperCase().replaceAll('-', '_');
+  const permissions = user?.permissions ?? user?.role?.permissions ?? [];
+  if (Array.isArray(permissions) && permissions.length) {
+    return (ACTION_PERMISSIONS[action] ?? []).some(permission => permissions.includes(permission));
+  }
+  return ['SUPER_ADMIN', 'ADMIN', 'MANAGER'].includes(role);
+}
+
 function Metric({ icon: Icon, label, value, note, tone }) {
   return <article className="stk-metric"><span className={'stk-metric-icon ' + tone}><Icon size={21}/></span><div><small>{label}</small><strong>{value}</strong><em>{note}</em></div></article>;
 }
@@ -148,6 +167,11 @@ export default function Stock() {
     const statusOk = status === 'ALL' || (status === 'AVAILABLE' ? state === 'AVAILABLE' : status === 'LOW' ? state === 'LOW' : status === 'OUT' ? state === 'OUT' : state === 'UNAVAILABLE');
     return text && catOk && storeOk && statusOk;
   }), [stocks, query, category, storeId, status]);
+
+  const visibleActions = ACTIONS.filter(action => canOperateStock(user, action.id));
+  const canEntry = canOperateStock(user, 'entry');
+  const canImport = canOperateStock(user, 'import');
+  const canExport = canOperateStock(user, 'export');
 
   const metrics = useMemo(() => {
     const source = summary ?? {};
@@ -261,7 +285,7 @@ export default function Stock() {
         <header className="stk-heading">
           <div className="stk-heading-icon"><Box size={29}/></div>
           <div className="stk-heading-copy"><h1>Gestion des Stocks</h1><p>Suivez et contrôlez les marchandises de vos magasins.</p></div>
-          <div className="stk-heading-actions"><span className="stk-scope">{storeId === 'ALL' ? 'Tous les magasins' : stores.find(store => String(store.id) === storeId)?.name ?? 'Magasin sélectionné'}</span><button className="stk-button primary" onClick={() => openAction('entry')}><Plus size={16}/> Entrée de stock</button></div>
+          <div className="stk-heading-actions"><span className="stk-scope">{storeId === 'ALL' ? 'Tous les magasins' : stores.find(store => String(store.id) === storeId)?.name ?? 'Magasin sélectionné'}</span>{canEntry && <button className="stk-button primary" onClick={() => openAction('entry')}><Plus size={16}/> Entrée de stock</button>}</div>
         </header>
         {error && <div className="stk-message error"><AlertCircle size={17}/><span>{error}</span><button onClick={() => setError('')}><X size={15}/></button></div>}
         {notice && <div className="stk-message success"><Check size={17}/><span>{notice}</span><button onClick={() => setNotice('')}><X size={15}/></button></div>}
@@ -282,8 +306,8 @@ export default function Stock() {
           <button className="stk-button refresh" onClick={refresh} disabled={loading}><RefreshCw size={16}/> Actualiser</button>
         </section>
         <section className="stk-actions">
-          <div className="stk-action-group">{ACTIONS.map(action => <button key={action.id} className="stk-button action" onClick={() => openAction(action.id)}><action.icon size={16}/>{action.label}</button>)}</div>
-          <div className="stk-action-group"><button className="stk-button neutral" onClick={() => { setImportFile(null); setImportPreview(null); setModal('import'); }}><FileSpreadsheet size={16}/> Importer Excel</button><button className="stk-button neutral" onClick={exportStock}><Download size={16}/> Exporter Excel</button></div>
+          <div className="stk-action-group">{visibleActions.map(action => <button key={action.id} className="stk-button action" onClick={() => openAction(action.id)}><action.icon size={16}/>{action.label}</button>)}</div>
+          <div className="stk-action-group">{canImport && <button className="stk-button neutral" onClick={() => { setImportFile(null); setImportPreview(null); setModal('import'); }}><FileSpreadsheet size={16}/> Importer Excel</button>}{canExport && <button className="stk-button neutral" onClick={exportStock}><Download size={16}/> Exporter Excel</button>}</div>
         </section>
         <div className="stk-view-tabs" role="tablist" aria-label="Vue des stocks"><button className={view === 'stocks' ? 'active' : ''} onClick={() => setView('stocks')}><Package size={15}/> Stocks ({filteredStocks.length})</button><button className={view === 'movements' ? 'active' : ''} onClick={() => setView('movements')}><History size={15}/> Mouvements récents</button><button className={view === 'alerts' ? 'active' : ''} onClick={() => { setView('stocks'); setStatus('LOW'); }}><AlertCircle size={15}/> Alertes ({alerts.length})</button></div>
         <div className="stk-layout">
@@ -294,7 +318,7 @@ export default function Stock() {
             ) : (
               <div className="stk-table-wrap"><table className="stk-table"><thead><tr><th>Produit</th><th>Référence</th><th>Catégorie</th><th>Magasin</th><th>Disponible</th><th>Réservé</th><th>Seuil min.</th><th>Unité</th><th>Statut</th><th>Actions</th></tr></thead><tbody>{filteredStocks.map(row => {
                 const state = statusOf(row);
-                return <tr key={row.id ?? String(productId(row)) + String(row.storeId ?? '')}><td><div className="stk-product-cell"><ProductThumb row={row}/><span><b>{productName(row)}</b><small>{row.barcode ?? productOf(row)?.barcode ?? ''}</small></span></div></td><td>{productRef(row)}</td><td>{categoryOf(row)}</td><td>{row.storeName ?? row.store?.name ?? '—'}</td><td><b className="stk-quantity">{money(quantityOf(row))}</b></td><td>{money(reservedOf(row))}</td><td>{money(minimumOf(row))}</td><td>{row.unit ?? productOf(row)?.unit ?? '—'}</td><td><span className={'stk-status ' + state}>{STATUS_LABEL[state]}</span></td><td><div className="stk-row-actions"><button title="Voir le détail" onClick={() => { setSelected(row); setModal('details'); }}><Eye size={15}/></button><button title="Historique du produit" onClick={() => { setQuery(productRef(row)); setView('movements'); }}><History size={15}/></button><button title="Ajuster le stock" onClick={() => openAction('adjustment', row)}><SlidersHorizontal size={15}/></button></div></td></tr>;
+                return <tr key={row.id ?? String(productId(row)) + String(row.storeId ?? '')}><td><div className="stk-product-cell"><ProductThumb row={row}/><span><b>{productName(row)}</b><small>{row.barcode ?? productOf(row)?.barcode ?? ''}</small></span></div></td><td>{productRef(row)}</td><td>{categoryOf(row)}</td><td>{row.storeName ?? row.store?.name ?? '—'}</td><td><b className="stk-quantity">{money(quantityOf(row))}</b></td><td>{money(reservedOf(row))}</td><td>{money(minimumOf(row))}</td><td>{row.unit ?? productOf(row)?.unit ?? '—'}</td><td><span className={'stk-status ' + state}>{STATUS_LABEL[state]}</span></td><td><div className="stk-row-actions"><button title="Voir le détail" onClick={() => { setSelected(row); setModal('details'); }}><Eye size={15}/></button><button title="Historique du produit" onClick={() => { setQuery(productRef(row)); setView('movements'); }}><History size={15}/></button>{canOperateStock(user, 'adjustment') && <button title="Ajuster le stock" onClick={() => openAction('adjustment', row)}><SlidersHorizontal size={15}/></button>}</div></td></tr>;
               })}</tbody></table>{!filteredStocks.length && <div className="stk-empty"><Package size={28}/>Aucun stock ne correspond aux filtres.</div>}</div>
             )}
             <footer className="stk-table-footer"><span>{view === 'movements' ? movements.length + ' mouvement(s)' : filteredStocks.length + ' ligne(s) affichée(s)'}</span><div><button disabled={page <= 1} onClick={() => setPage(value => Math.max(1, value - 1))}><ChevronLeft size={15}/></button><b>{page}</b><button onClick={() => setPage(value => value + 1)}><ChevronRight size={15}/></button></div></footer>
