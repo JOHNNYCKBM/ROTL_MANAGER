@@ -4,7 +4,7 @@ import {
   AlertCircle, ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Box, Check,
   ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Download, Eye,
   FileSpreadsheet, Filter, History, Image as ImageIcon, Package, Plus,
-  RefreshCw, Search, ShieldAlert, SlidersHorizontal, Truck, Warehouse, X,
+  RefreshCw, Search, ShieldAlert, SlidersHorizontal, Warehouse, X,
 } from 'lucide-react';
 import AppLayout from '../components/layout/AppLayout';
 import { authService } from '../services/authService';
