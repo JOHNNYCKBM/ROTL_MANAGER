@@ -179,13 +179,13 @@ Les rôles `SUPER_ADMIN`, `ADMIN` et `MANAGER` sont autorisés dans le mode sans
 9. L'import doit présenter les erreurs par ligne et demander une confirmation explicite.
 10. Les réponses d'API doivent identifier clairement produit, magasin, quantité, unité, seuil et statut.
 
-## 6. Statut backend observé dans le dépôt
+## 7. Statut backend observé dans le dépôt
 
 Au moment de cette livraison, le code sous `backend/rotl-api` contient les contrôleurs d'authentification et de bootstrap. Aucun contrôleur de stock, transfert ou inventaire n'a été repéré dans l'arborescence consultée.
 
 Le développeur Spring Boot doit donc confirmer les DTO et implémenter ou exposer les endpoints nécessaires avant que les opérations réelles puissent fonctionner.
 
-## 7. Fichiers frontend
+## 8. Fichiers frontend
 
 - `src/pages/Stock.jsx`
 - `src/styles/Stock.css`
