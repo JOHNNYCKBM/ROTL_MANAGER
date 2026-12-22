@@ -152,7 +152,21 @@ Ces nombres sont un exemple de structure, pas des valeurs de production.
 
 L'écart attendu est calculé par le backend à partir du stock système et de la quantité physique, puis enregistré avec l'auteur et la justification.
 
-## 5. Règles métier indispensables côté backend
+## 5. Permissions attendues côté frontend
+
+Le frontend masque les commandes d'écriture selon le rôle ou les permissions retournés par `/api/v1/auth/me`. Les codes ci-dessous sont les noms attendus par cette première version et doivent être alignés sur le RBAC réel :
+
+- `stock.read` : consulter l'état du stock et exporter.
+- `stock.entry.create` : enregistrer une entrée.
+- `stock.exit.create` : enregistrer une sortie.
+- `stock.transfer.create` : créer un transfert.
+- `stock.adjustment.create` : effectuer un ajustement.
+- `stock.inventory.create` ou `inventory.manage` : créer une session d'inventaire.
+- `stock.import` : importer un fichier.
+
+Les rôles `SUPER_ADMIN`, `ADMIN` et `MANAGER` sont autorisés dans le mode sans liste de permissions explicite. Le backend doit toujours refaire le contrôle d'accès pour chaque opération : le masquage des boutons n'est pas une protection.
+
+## 6. Règles métier indispensables côté backend
 
 1. Le backend contrôle le magasin, le rôle, les permissions et le périmètre d'accès.
 2. Il interdit toute sortie supérieure à la quantité disponible.
