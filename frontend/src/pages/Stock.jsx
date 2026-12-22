@@ -44,6 +44,7 @@ const reservedOf = row => Number(row?.reservedQuantity ?? row?.reservedStock ?? 
 const minimumOf = row => Number(row?.minimumStock ?? row?.minStock ?? row?.alertThreshold ?? row?.threshold ?? 0);
 const categoryOf = row => productOf(row)?.category?.name ?? productOf(row)?.categoryName ?? row?.categoryName ?? '—';
 const statusOf = row => {
+  if (String(productOf(row)?.status ?? '').toUpperCase() === 'INACTIVE') return 'UNAVAILABLE';
   const status = String(row?.stockStatus ?? row?.status ?? '').toUpperCase();
   if (['OUT', 'OUT_OF_STOCK', 'EMPTY', 'RUPTURE'].includes(status)) return 'OUT';
   if (['LOW', 'LOW_STOCK', 'WARNING', 'FAIBLE'].includes(status)) return 'LOW';
@@ -143,7 +144,7 @@ export default function Stock() {
       stockService.stores(token),
       stockService.categories(token),
       stockService.alerts(token, { storeId: params.storeId }),
-      stockService.movements(token, { storeId: params.storeId, page: 0, size: 5 }),
+      stockService.movements(token, { storeId: params.storeId, page: page - 1, size: 8 }),
     ]);
     if (jobs[0].status === 'fulfilled') setUser(dataOf(jobs[0].value).user ?? dataOf(jobs[0].value));
     if (jobs[1].status === 'fulfilled') setStocks(listOf(jobs[1].value));
@@ -215,11 +216,15 @@ export default function Stock() {
       };
       if (preview) {
         setNotice('Mode aperçu : opération simulée localement, aucune quantité réelle modifiée.');
-      } else if (modal === 'entry') await stockService.entry(token, payload);
-      else if (modal === 'exit') await stockService.exit(token, payload);
-      else if (modal === 'transfer') await stockService.transfer(token, payload);
-      else if (modal === 'adjustment') await stockService.adjustment(token, payload);
-      else if (modal === 'inventory') await stockService.createInventory(token, { storeId: form.storeId || null, categoryId: category === 'ALL' ? null : category, comment: form.comment || null });
+      } else {
+        if (modal === 'entry') await stockService.entry(token, payload);
+        else if (modal === 'exit') await stockService.exit(token, payload);
+        else if (modal === 'transfer') await stockService.transfer(token, payload);
+        else if (modal === 'adjustment') await stockService.adjustment(token, payload);
+        else if (modal === 'inventory') await stockService.createInventory(token, { storeId: form.storeId || null, categoryId: category === 'ALL' ? null : category, comment: form.comment || null });
+        const messages = { entry: 'Entrée de stock enregistrée.', exit: 'Sortie de stock enregistrée.', transfer: 'Transfert créé.', adjustment: 'Ajustement envoyé au backend.', inventory: 'Session d’inventaire créée.' };
+        setNotice(messages[modal]);
+      }
       setModal('');
       if (!preview) await refresh();
     } catch (caught) {
